@@ -1859,7 +1859,8 @@ body:not(.dark-theme) .main-page-divider-lift:focus-within,
 
 .reveal.visible {
   opacity: 1;
-  transform: translateY(0) scale(1);
+  transform: none;
+  will-change: auto;
 }
 
 /* 3D Perspective Tilt Card with Specular Shine */

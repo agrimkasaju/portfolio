@@ -39,3 +39,27 @@
 - Horizontal centering: Desktop center = 953px, Mobile center = 188px (`centerDiff = 0px`).
 - Zero emojis across all source files and markdown documents.
 - Mobile tap targets $\ge 44\text{px}$.
+
+
+---
+
+## Epoch 2 (2026-12-28): Visual Projects Redesign & Demo Capture (`/goal`)
+- **Status**: COMPLETED
+- **Goal Objective**: Sync portfolio with `MASTER_PROFILE`, redesign projects section after `jonlorraine.com` (2-column media + progressive disclosure + viewport-gated HTML5 video + lightbox), capture 5 sanitized project demos (including Linux port of Smart Inventory System), and pass independent security/privacy/QA review.
+- **Started**: 2026-12-28T13:00:00-05:00
+- **Completed**: 2026-12-28T13:10:00-05:00
+- **Checklist**:
+  - [x] Step 1: Plan saved and Playwright Chromium + ffmpeg/magick verified
+  - [x] Step 2: Wave 1 Swarm (Worker A UI/Content, Worker B Anubis/Orion, Worker C RBAC/Scheduler, Worker D Smart Inventory)
+  - [x] Step 3: Wave 2 Independent Security, Privacy & QA Review (PASS — 0 leaks, 0 console errors, 0 overflow)
+  - [x] Step 4: Remediation & Final Verification (COMPLETED)
+
+
+---
+
+## Epoch 3 (2026-12-28): Revised Live Captures & Lightbox Fix (`/goal`)
+- **Status**: COMPLETED
+- **Completed**: 2026-12-28T13:44:00-05:00
+- **Verification**:
+  - Wave 2 Independent Security, Privacy & QA Review: `ffprobe` (`nb_streams=1`, zero GPS/Apple `mebx`/host metadata), regex leak scan (`0` hits), 1 fps keyframe visual inspection (clean), `npx eslint src/ProjectMedia.jsx` (`0` errors), `npm run build` (`782ms`).
+  - Post-fix Lightbox geometry verification (`1440x900` & `375x812`): `inBody: true`, `width === innerWidth`, `height === innerHeight`, `overflowX: false`, clean Escape restore.

@@ -151,3 +151,25 @@ Desktop (800px 3D / >1024px Zoom)           Mobile Viewport (390px)
   - Resolved Chromium 3D GPU tile bug by replacing `opacity-35` radial gradient with embedded RGBA gradient.
   - Added strict hardware clipping (`contain: 'paint'`, `transformStyle: 'flat'`).
   - Verified zero emojis, zero horizontal clipping, WCAG AAA contrast, and 60fps 3D responsiveness.
+
+
+---
+
+## Epoch 2 (2026-12-28): `MASTER_PROFILE` Sync, Jon Lorraine–Style Visual Projects Redesign & Per-Project Demo Capture
+- **Status:** COMPLETED
+- **Plan Reference:** `.claudedocs/plan/20261228/portfolio_visual_projects_redesign_plan.md`
+- **Decisions:** D1 (remove TELUS), D2 (lightbox + theme switch), D3 (Orion grounded telemetry + real pytest), D4 (Smart Inventory local Linux port only).
+- **Privacy Gate:** Zero Tailscale/LAN IPs, ports, private URLs, Firebase creds, passwords, tokens, `~` paths, hostnames, OS chrome, or raw student IDs across all code, fixtures, video frames, posters, and metadata.
+
+
+---
+
+## Epoch 3 (2026-12-28): Lightbox Portal Fix, Real Smart Inventory Video, Live Anubis/Orion Captures & Authentic CPU Scheduler Trace
+- **Status:** COMPLETED
+- **Plan Reference:** `.claudedocs/plan/20261228/portfolio_visual_projects_redesign_plan.md` (Revised Epoch 3)
+- **Changes:**
+  - `src/ProjectMedia.jsx` & `src/App.css`: Fixed lightbox modal containment (`createPortal(..., document.body)`, `.reveal.visible { transform: none; will-change: auto; }`, `scrollbar-gutter: auto` + `w-screen h-dvh` + `overflow: hidden` on both `body` and `html` while open, `z-[100]`, focus management, thumbnail pause).
+  - `public/demos/smart-inventory.{mp4,webm,webp}`: Stabilized, cropped, and metadata-stripped (`-map 0:v:0 -an -dn -map_metadata -1 -map_chapters -1`) from the user's real Raspberry Pi detection video.
+  - `public/demos/anubis.{mp4,webm,webp}`: Live capture from running `orion_dashboard.py` + `stock_analyzer_service` (`NVDA`/`AAPL` StockIntelligenceCard + `/stock NVDA` ORION assistant) with `/api/job/**` & `/api/flights/**` sanitized.
+  - `public/demos/orion-abliterated.{mp4,webm,webp}`: Live capture of abliterated `qwen_options_abliterated-Q4_K_M-imat.gguf` in `NOIRO` mode answering an ethical defensive SOC triage prompt in strict JSON + telemetry card (`7.1 GB -> 5.43 GiB Q4_K_M`, `32.02 tok/s`, `pytest: 6 passed`).
+  - `public/demos/cpu-scheduler.{mp4,webm,webp}`: Synchronized split-view combining the exact 108-row 4-column `execution.txt` monospace trace (`t=0..254`, PIDs `11–15`) with Gantt timeline, 6-partition memory map, POSIX semaphore (`5 workers, 0 deadlocks`), and C++ condvar (`20/20`).

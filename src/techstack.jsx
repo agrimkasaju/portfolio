@@ -3,12 +3,8 @@ import './App.css'
 import { applyDocumentTheme } from './theme.js'
 
 const TechStack = () => {
-  const [isDark, setIsDark] = useState(false)
+  const [isDark, setIsDark] = useState(() => localStorage.getItem('portfolio-theme') === 'dark')
   const [isVisible, setIsVisible] = useState(false)
-
-  useEffect(() => {
-    setIsDark(localStorage.getItem('portfolio-theme') === 'dark')
-  }, [])
 
   useEffect(() => {
     applyDocumentTheme(isDark)
@@ -27,71 +23,82 @@ const TechStack = () => {
 
   const skillGroups = [
     {
-      title: 'Programming Languages',
-      skills: ['C', 'C++', 'Go', 'Python', 'Bash', 'C#', 'TypeScript', 'JavaScript', 'Java', 'SQL', 'Verilog']
+      title: 'Languages',
+      skills: ['C', 'C++', 'Go', 'Python', 'Bash', 'C#', 'TypeScript', 'JavaScript', 'SQL (SQLite)', 'Verilog']
     },
     {
-      title: 'Systems, Embedded & Hardware',
+      title: 'Systems & Embedded',
       skills: [
         'Linux (POSIX APIs)',
         'POSIX Threads',
         'Semaphores',
         'Shared Memory',
         'IPC',
-        'ARM SoC Architecture',
+        'Xilinx Zynq-7000',
+        'ARM Cortex-A9',
+        'TI MSP432',
+        'AXI',
+        'Vulkan',
         'Raspberry Pi',
-        'Real-Time Operating Systems (RTOS)',
-        'UART / I2C / SPI',
-        'Vivado & Xilinx FPGA'
+        'RTOS',
+        'UART / I2C / SPI'
       ]
     },
     {
       title: 'Edge AI & Machine Learning',
       skills: [
         'ONNX Runtime',
+        'QLoRA',
+        'llama.cpp',
         'TensorFlow Lite',
+        'EfficientDet-Lite0',
         'INT8 Model Quantization',
+        'OpenCV',
         'openWakeWord',
-        'Custom Wake-Word Training',
-        'Edge Streaming Inference',
         'LLM APIs (Gemini, Groq)'
       ]
     },
     {
-      title: 'Cybersecurity & Network Protocols',
+      title: 'Security & Protocols',
       skills: [
         'Mutual TLS (mTLS)',
         'X.509 Certificates',
-        'Role-Based Access Control (RBAC)',
-        'Bcrypt Password Hashing (12 Rounds)',
-        'STRIDE Threat Modeling',
+        'ZTP/BootZ',
+        'gRPC',
+        'SHA-256',
+        'RBAC',
+        'Bcrypt',
+        'STRIDE',
         'TCP/IP',
-        'iptables Packet Filtering',
-        'Immutable Audit Logging'
+        'iptables'
       ]
     },
     {
-      title: 'Data Serialization, Storage & Web',
+      title: 'Web, Backend & Serialization',
       skills: [
-        'Protocol Buffers',
-        'Declarative Prototext',
-        'JSON Lines (JSONL)',
-        'RESTful APIs',
-        'SQL',
+        '.NET',
         'React',
         'Node.js',
-        'Redux Centralized State',
+        'Vite',
+        'asyncio',
+        'WebSockets',
+        'Protocol Buffers',
+        'Declarative Prototext',
+        'JSON Lines',
+        'REST APIs',
         'Firebase'
       ]
     },
     {
-      title: 'DevOps, CI/CD & Testing',
+      title: 'DevOps & Tooling',
       skills: [
         'Git',
         'GitHub Actions CI/CD',
-        'Pytest (Unit & Integration)',
+        'Pytest',
         'Docker',
         'GDB',
+        'AMD Vivado',
+        'Xilinx',
         'Playwright'
       ]
     }
@@ -141,7 +148,7 @@ const TechStack = () => {
           </button>
         </div>
         <p className="text-sm leading-6 text-zinc-600 dark:text-zinc-400">
-          Core technical competencies across low-level computer systems, applied machine learning, cyber security, and automated deployment pipelines.
+          Core technical competencies across low-level computer systems, embedded FPGA/ARM hardware, edge AI, security protocols, and automated verification pipelines.
         </p>
       </section>
 
@@ -167,7 +174,7 @@ const TechStack = () => {
       </section>
 
       <footer className="mt-4 pt-3 border-t border-zinc-200 dark:border-zinc-800 text-center text-xs text-zinc-500 mb-2">
-        © 2026 Agrim Kasaju · Computer Systems Engineering
+        &copy; 2026 Agrim Kasaju · Computer Systems Engineering
       </footer>
     </div>
   )

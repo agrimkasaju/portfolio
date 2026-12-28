@@ -31,22 +31,51 @@ export const PROJECT_THEMES = {
     statusGreen: '#22c55e',
     tag: 'Default Neutral'
   },
+  orionAbliterated: {
+    id: 'orionAbliterated',
+    name: 'Orion-Abliterated — LLM Alignment',
+    accent: '#6d28d9',
+    accentDark: '#a78bfa',
+    glow: 'rgba(167, 139, 250, 0.28)',
+    bgDark: '#0c0817',
+    bgLight: '#f5f3ff',
+    panelDark: '#140e24',
+    panelLight: '#ffffff',
+    borderDark: '#2e1f54',
+    borderLight: '#ddd6fe',
+    statusGreen: '#8b5cf6',
+    tag: 'Vulkan Violet'
+  },
   anubis: {
     id: 'anubis',
     name: 'Anubis (O.R.I.O.N Sci-Fi HUD)',
-    // Exact colors from ~/Downloads/Anubis/ui.py (class C)
     accent: '#007a99',
-    accentDark: '#00d4ff',        // C.PRI
+    accentDark: '#00d4ff',
     glow: 'rgba(0, 212, 255, 0.35)',
-    bgDark: '#00060a',            // C.BG
+    bgDark: '#00060a',
     bgLight: '#f0f9ff',
-    panelDark: '#010d14',         // C.PANEL
+    panelDark: '#010d14',
     panelLight: '#ffffff',
-    borderDark: '#0d3347',        // C.BORDER
+    borderDark: '#0d3347',
     borderLight: '#b8e6f5',
-    statusGreen: '#00ff88',       // C.GREEN
-    hudText: '#8ffcff',           // C.TEXT
+    statusGreen: '#00ff88',
+    hudText: '#8ffcff',
     tag: 'O.R.I.O.N HUD'
+  },
+  secureRbac: {
+    id: 'secureRbac',
+    name: 'Secure RBAC — Auth & Audit',
+    accent: '#e11d48',
+    accentDark: '#f43f5e',
+    glow: 'rgba(244, 63, 94, 0.25)',
+    bgDark: '#140508',
+    bgLight: '#fff1f2',
+    panelDark: '#1c080c',
+    panelLight: '#ffffff',
+    borderDark: '#45101a',
+    borderLight: '#fecdd3',
+    statusGreen: '#fb7185',
+    tag: 'Cyber Crimson'
   },
   smartInventory: {
     id: 'smartInventory',
@@ -63,21 +92,6 @@ export const PROJECT_THEMES = {
     statusGreen: '#10b981',
     tag: 'Matrix Emerald'
   },
-  apiSearch: {
-    id: 'apiSearch',
-    name: 'API Search — Full-Stack',
-    accent: '#7c3aed',
-    accentDark: '#c084fc',
-    glow: 'rgba(192, 132, 252, 0.25)',
-    bgDark: '#100a1b',
-    bgLight: '#faf5ff',
-    panelDark: '#170f26',
-    panelLight: '#ffffff',
-    borderDark: '#2e1c4e',
-    borderLight: '#e9d5ff',
-    statusGreen: '#a855f7',
-    tag: 'Electric Violet'
-  },
   cpuScheduler: {
     id: 'cpuScheduler',
     name: 'CPU Scheduler — C/C++ Real-Time',
@@ -92,21 +106,6 @@ export const PROJECT_THEMES = {
     borderLight: '#fde68a',
     statusGreen: '#f59e0b',
     tag: 'Terminal Amber'
-  },
-  authSecurity: {
-    id: 'authSecurity',
-    name: 'RBAC Auth & Audit — Security',
-    accent: '#e11d48',
-    accentDark: '#f43f5e',
-    glow: 'rgba(244, 63, 94, 0.25)',
-    bgDark: '#140508',
-    bgLight: '#fff1f2',
-    panelDark: '#1c080c',
-    panelLight: '#ffffff',
-    borderDark: '#45101a',
-    borderLight: '#fecdd3',
-    statusGreen: '#fb7185',
-    tag: 'Cyber Crimson'
   }
 }
 
