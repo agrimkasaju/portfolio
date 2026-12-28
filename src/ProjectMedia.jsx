@@ -1,6 +1,20 @@
 import React, { useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 
+const InfoIcon = ({ className }) => (
+  <svg
+    aria-hidden="true"
+    className={className}
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="2"
+  >
+    <circle cx="12" cy="12" r="10" />
+    <path strokeLinecap="round" d="M12 16v-4M12 8h.01" />
+  </svg>
+)
+
 /**
  * Lazy-loaded, viewport-aware project demo video with accessible Lightbox Modal.
  */
@@ -164,6 +178,13 @@ const ProjectMedia = ({
           <source data-src={media.mp4} type="video/mp4" />
         </video>
 
+        {media.badge && (
+          <span className="pointer-events-none absolute top-2.5 left-2.5 inline-flex items-center gap-1.5 rounded border border-amber-400/40 bg-zinc-950/85 px-2 py-0.5 text-[10px] font-mono uppercase tracking-wider text-amber-200 backdrop-blur-xs">
+            <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-amber-400" />
+            <span>{media.badge}</span>
+          </span>
+        )}
+
         <span className="pointer-events-none absolute right-2.5 bottom-2.5 inline-flex items-center gap-1.5 rounded border border-white/20 bg-zinc-950/80 px-2 py-1 text-[11px] font-mono text-zinc-100 opacity-85 backdrop-blur-xs transition-opacity duration-200 group-hover:opacity-100">
           <svg
             aria-hidden="true"
@@ -179,6 +200,13 @@ const ProjectMedia = ({
         </span>
       </button>
 
+      {media.note && (
+        <p className="mt-2 flex items-start gap-1.5 rounded border border-amber-500/30 bg-amber-50/80 dark:bg-amber-950/30 px-2.5 py-1.5 text-[11px] leading-snug text-amber-950 dark:text-amber-200/90">
+          <InfoIcon className="mt-0.5 h-3.5 w-3.5 shrink-0 text-amber-600 dark:text-amber-400" />
+          <span>{media.note}</span>
+        </p>
+      )}
+
       {isLightboxOpen && typeof document !== 'undefined' && createPortal(
         <div
           role="dialog"
@@ -192,9 +220,17 @@ const ProjectMedia = ({
             className="relative flex max-h-[90vh] w-full max-w-4xl flex-col overflow-hidden rounded border border-zinc-700 bg-zinc-950 shadow-2xl"
           >
             <div className="flex items-center justify-between border-b border-zinc-800 px-4 py-2.5">
-              <span className="text-xs font-mono font-semibold text-zinc-100 truncate pr-4">
-                {title}
-              </span>
+              <div className="flex min-w-0 items-center gap-2.5 pr-4">
+                <span className="text-xs font-mono font-semibold text-zinc-100 truncate">
+                  {title}
+                </span>
+                {media.badge && (
+                  <span className="inline-flex shrink-0 items-center gap-1.5 rounded border border-amber-400/40 bg-amber-950/60 px-2 py-0.5 text-[10px] font-mono uppercase tracking-wider text-amber-200">
+                    <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-amber-400" />
+                    <span>{media.badge}</span>
+                  </span>
+                )}
+              </div>
               <button
                 ref={closeBtnRef}
                 type="button"
@@ -230,6 +266,13 @@ const ProjectMedia = ({
                 <source src={media.mp4} type="video/mp4" />
               </video>
             </div>
+
+            {media.note && (
+              <div className="flex items-center gap-2 border-t border-zinc-800 bg-zinc-900/90 px-4 py-2 text-xs text-amber-200/90">
+                <InfoIcon className="h-3.5 w-3.5 shrink-0 text-amber-400" />
+                <span>{media.note}</span>
+              </div>
+            )}
           </div>
         </div>,
         document.body

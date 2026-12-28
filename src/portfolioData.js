@@ -105,7 +105,9 @@ export const PROJECTS_DATA = [
       mp4: '/demos/smart-inventory.mp4',
       width: 960,
       height: 540,
-      alt: 'Smart Inventory System edge vision and Raspberry Pi IoT demo'
+      alt: 'Smart Inventory System edge vision and Raspberry Pi IoT demo',
+      badge: 'Early Prototype Demo',
+      note: 'Early prototype demo from an initial unoptimized build — does not reflect final production performance.'
     }
   },
   {
