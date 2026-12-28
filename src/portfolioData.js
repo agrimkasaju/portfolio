@@ -91,9 +91,9 @@ export const PROJECTS_DATA = [
     thesis:
       'Runs INT8-quantized EfficientDet-Lite0 on Raspberry Pi with 50-pixel spatial deduplication to sync edge object counts to Firebase only on state changes.',
     description:
-      'Distributed 5-node Raspberry Pi IoT inventory system combining computer vision, load-cell sensing, ultrasonic distance measurement, and I2C hardware alerts. Post-training INT8 quantization cuts model memory by 75% while tripling edge frame rate.',
+      'Distributed 5-node Raspberry Pi IoT inventory system combining computer vision, load-cell sensing, ultrasonic distance measurement, and I2C hardware alerts. Post-training INT8 quantization cuts model memory footprint by 75% for edge deployment.',
     metrics: [
-      'Integrated an EfficientDet-Lite0 TensorFlow Lite pipeline on Raspberry Pi using OpenCV and INT8 quantization, cutting model memory footprint by 75% and boosting edge inference from 5-10 FPS to 15-20 FPS.',
+      'Integrated an INT8-quantized EfficientDet-Lite0 TensorFlow Lite pipeline on Raspberry Pi with OpenCV, cutting model memory footprint by 75% for real-time edge object detection.',
       'Filtered duplicate object detections within 50 pixels and updated Firebase Realtime Database only when item counts changed, preventing double-counting and redundant cloud writes.',
       'Coordinated integration across a 5-node distributed Raspberry Pi IoT architecture (AI vision, web GUI, load-cell scale, ultrasonic sensor, I2C LCD/buzzer alerts) within a 4-member Agile team with per-module hardware verification tests.'
     ],
